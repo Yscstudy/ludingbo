@@ -1,0 +1,108 @@
+body {
+  background: linear-gradient(120deg, #eaf6ff 0%, #cbe7f0 100%);
+  min-height: 100vh;
+  margin: 0;
+}
+.minesweeper-wrap {
+  max-width: 420px;
+  margin: 40px auto 20px auto;
+  background: rgba(255,255,255,0.92);
+  border-radius: 18px;
+  box-shadow: 0 6px 22px rgba(72,120,190,0.12);
+  padding: 36px 21px 28px 21px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+h1 {
+  text-align: center;
+  font-size: 2em;
+  color: #377fc6;
+  margin: 0 0 16px 0;
+  letter-spacing: 7px;
+  font-weight: 700;
+}
+.board-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-bottom: 12px;
+  font-size: 1.1em;
+}
+#mine-counter {
+  color: #bb2020;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+#restart {
+  font-size: 1em;
+  padding: 6px 18px;
+  background: #377fc6;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#restart:hover {
+  background: #15548b;
+}
+
+#game-board {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  gap: 3px;
+  background: #aed3f7;
+  border-radius: 10px;
+  box-sizing: border-box;
+  margin-top: 8px;
+  user-select: none;
+}
+.cell {
+  background: #d3ebfa;
+  border-radius: 5px;
+  font-size: 1.21em;
+  font-family: 'Consolas', 'Menlo', 'monospace';
+  font-weight: bold;
+  color: #1367a1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  transition: background 0.16s, box-shadow 0.1s;
+  box-shadow: 0 1px 3px rgba(26,80,131,0.10);
+  border: 1px solid #b3ceea;
+}
+.cell.open {
+  background: #e7f8fc;
+  color: #244b70;
+  cursor: default;
+  box-shadow: none;
+  border: 1px solid #87b8df;
+}
+.cell.mine {
+  background: #cc313c;
+  color: white;
+}
+.cell.flag {
+  background: #f6ec83;
+  color: #bd910c;
+}
+.cell:hover:not(.open):not(.flag):not(.mine) {
+  background: #bedeef;
+}
+.cell:active {
+  box-shadow: 0 2px 7px rgba(72,120,190,0.19);
+}
+@media (max-width: 600px) {
+  .minesweeper-wrap {
+    max-width: 98vw;
+    padding: 16px 2vw 18px 2vw;
+  }
+  #game-board {
+    min-width: 90vw;
+  }
+}
